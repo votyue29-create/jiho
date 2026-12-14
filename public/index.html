@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>나의 일기장</title>
+<style>
+  body { font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; background:#f6f3ee; margin:0; color:#333; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 24px 16px; }
+  h1 { margin: 0 0 20px; }
+  form, .item { background:#fff; border-radius:10px; padding:16px; margin-bottom:16px; box-shadow:0 1px 4px rgba(0,0,0,.08); }
+  input, textarea { width:100%; box-sizing:border-box; padding:10px; margin-bottom:10px; border:1px solid #ccc; border-radius:6px; font:inherit; }
+  textarea { min-height:120px; resize:vertical; }
+  button { padding:8px 14px; border:0; border-radius:6px; cursor:pointer; font:inherit; }
+  .primary { background:#5b7cfa; color:#fff; }
+  .edit { background:#ffd66b; }
+  .del { background:#ff7b7b; color:#fff; }
+  .cancel { background:#ddd; }
+  .item h3 { margin:0 0 4px; }
+  .date { color:#888; font-size:13px; margin-bottom:8px; }
+  .content { white-space:pre-wrap; margin-bottom:10px; }
+  .empty { color:#888; text-align:center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>📔 나의 일기장</h1>
+
+  <form id="diaryForm">
+    <h2 id="formTitle">일기 쓰기</h2>
+    <input type="hidden" id="diaryId" />
+    <input type="date" id="date" required />
+    <input type="text" id="title" placeholder="제목" maxlength="100" required />
+    <textarea id="content" placeholder="오늘 하루는 어땠나요?" required></textarea>
+    <button type="submit" class="primary" id="submitBtn">저장</button>
+    <button type="button" class="cancel" id="cancelBtn" hidden>취소</button>
+  </form>
+
+  <h2>일기 리스트</h2>
+  <div id="list"></div>
+</div>
+<script src="/main.js"></script>
+</body>
+</html>
