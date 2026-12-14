@@ -5,8 +5,8 @@ let cached = global._mongoose || (global._mongoose = { conn: null, promise: null
 
 async function connectDB() {
   if (cached.conn) return cached.conn;
-  const uri = process.env.MONGODB_URI; // DB 주소는 환경변수에서만 읽음 (소스코드에 없음)
-  if (!uri) throw new Error('MONGODB_URI 환경변수가 설정되지 않았습니다.');
+  const uri = process.env.DB_CONNECT; // DB 주소는 환경변수에서만 읽음 (소스코드에 없음)
+  if (!uri) throw new Error('DB_CONNECT 환경변수가 설정되지 않았습니다.');
   if (!cached.promise) cached.promise = mongoose.connect(uri).then((m) => m);
   cached.conn = await cached.promise;
   return cached.conn;
